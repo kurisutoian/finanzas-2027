@@ -6,15 +6,34 @@
   <meta name="theme-color" content="#0f172a" />
   <title>Finanzas 2027 (COP)</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="app">
+  <!-- PANTALLA DE LOGIN -->
+  <div id="auth-view" class="app" style="max-width: 420px; margin-top: 60px;">
+    <article class="card">
+      <h1 style="margin-bottom: 6px;">Finanzas 2027</h1>
+      <p class="subtitle" style="margin-bottom: 18px;">Inicia sesión para ver tus datos en la nube</p>
+      <form id="form-login" class="form-grid" style="grid-template-columns: 1fr;">
+        <input type="email" id="login-email" placeholder="Tu correo" required />
+        <input type="password" id="login-password" placeholder="Tu contraseña" required />
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <p id="auth-error" class="hint" style="color: #f87171; margin-top: 10px;"></p>
+    </article>
+  </div>
+
+  <!-- APP PRINCIPAL (se muestra al iniciar sesión) -->
+  <div id="app-view" class="app" style="display: none;">
     <header class="topbar">
       <div>
         <h1>Finanzas 2027</h1>
-        <p class="subtitle">Control personal en pesos colombianos (COP)</p>
+        <p class="subtitle">Conectado a la nube · COP</p>
       </div>
-      <span class="badge">Fase 2 · Activa</span>
+      <div class="actions">
+        <span class="badge">Fase 3 · Supabase</span>
+        <button id="btn-logout" class="btn-small">Salir</button>
+      </div>
     </header>
 
     <nav class="tabs" aria-label="Secciones principales">
