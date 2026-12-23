@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Finanzas 2027 (COP)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Finanzas 2027</h1>
+        <p class="subtitle">Control personal en pesos colombianos (COP)</p>
+      </div>
+      <span class="badge">MVP Fase 1</span>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones principales">
+      <button class="tab active" data-tab="resumen">Resumen</button>
+      <button class="tab" data-tab="pagos">Pagos fijos</button>
+      <button class="tab" data-tab="tarjetas">Tarjetas</button>
+      <button class="tab" data-tab="deudas">Deudas</button>
+    </nav>
+
+    <main class="content">
+      <!-- 1. RESUMEN -->
+      <section id="resumen" class="panel active">
+        <div class="kpi-grid">
+          <article class="card">
+            <span class="label">Compromisos del mes</span>
+            <strong class="value">$ 2.450.000</strong>
+            <span class="hint">Pagos fijos + cuotas estimadas</span>
+          </article>
+          <article class="card">
+            <span class="label">Próximo corte tarjeta</span>
+            <strong class="value">Día 18</strong>
+            <span class="hint">Límite de pago: día 5</span>
+          </article>
+          <article class="card">
+            <span class="label">Deuda total activa</span>
+            <strong class="value">$ 1.820.000</strong>
+            <span class="hint">Personas + instituciones</span>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2>Próximos vencimientos</h2>
+          <ul class="list">
+            <li class="row">
+              <div>
+                <strong>Arriendo</strong>
+                <span class="meta">Vence el día 5</span>
+              </div>
+              <span class="amount">$ 1.500.000</span>
+            </li>
+            <li class="row">
+              <div>
+                <strong>Apple One</strong>
+                <span class="meta">Vence el día 12</span>
+              </div>
+              <span class="amount">$ 65.000</span>
+            </li>
+            <li class="row">
+              <div>
+                <strong>Addi (Cuota 2/6)</strong>
+                <span class="meta">Vence el día 15</span>
+              </div>
+              <span class="amount">$ 185.000</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 2. PAGOS FIJOS -->
+      <section id="pagos" class="panel">
+        <article class="card">
+          <h2>Pagos repetitivos mensuales</h2>
+          <ul class="list">
+            <li class="row">
+              <div>
+                <strong>Arriendo</strong>
+                <span class="meta">Día 5 · Pendiente</span>
+              </div>
+              <span class="amount">$ 1.500.000</span>
+            </li>
+            <li class="row">
+              <div>
+                <strong>Agua, luz e internet</strong>
+                <span class="meta">Días 10–14 · Pendiente</span>
+              </div>
+              <span class="amount">$ 320.000</span>
+            </li>
+            <li class="row">
+              <div>
+                <strong>Apple One</strong>
+                <span class="meta">Día 12 · Pagado</span>
+              </div>
+              <span class="amount ok">$ 65.000</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 3. TARJETAS DE CRÉDITO -->
+      <section id="tarjetas" class="panel">
+        <article class="card">
+          <h2>Tarjetas de crédito</h2>
+          <div class="card-item">
+            <div class="row">
+              <div>
+                <strong>Tarjeta Principal</strong>
+                <span class="meta">Corte: día 18 · Pago: día 5</span>
+              </div>
+              <span class="amount">$ 640.000</span>
+            </div>
+            <p class="hint">Cupo usado en el ciclo actual (ejemplo visual)</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. DEUDAS -->
+      <section id="deudas" class="panel">
+        <article class="card">
+          <h2>Deudas (Personas e instituciones)</h2>
+          <ul class="list">
+            <li class="row">
+              <div>
+                <strong>Addi</strong>
+                <span class="meta">Institución · Próx. pago día 15</span>
+              </div>
+              <span class="amount warn">$ 1.110.000</span>
+            </li>
+            <li class="row">
+              <div>
+                <strong>Préstamo familiar</strong>
+                <span class="meta">Persona · Acuerdo mensual</span>
+              </div>
+              <span class="amount warn">$ 710.000</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".panel");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.tab;
+        tabs.forEach((t) => t.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
