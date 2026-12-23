@@ -14,7 +14,7 @@
         <h1>Finanzas 2027</h1>
         <p class="subtitle">Control personal en pesos colombianos (COP)</p>
       </div>
-      <span class="badge">MVP Fase 1</span>
+      <span class="badge">Fase 2 · Activa</span>
     </header>
 
     <nav class="tabs" aria-label="Secciones principales">
@@ -29,135 +29,89 @@
       <section id="resumen" class="panel active">
         <div class="kpi-grid">
           <article class="card">
-            <span class="label">Compromisos del mes</span>
-            <strong class="value">$ 2.450.000</strong>
-            <span class="hint">Pagos fijos + cuotas estimadas</span>
+            <span class="label">Pagos fijos del mes</span>
+            <strong class="value" id="kpi-pagos">$ 0</strong>
+            <span class="hint" id="kpi-pagos-hint">Pendientes por pagar</span>
           </article>
           <article class="card">
             <span class="label">Próximo corte tarjeta</span>
-            <strong class="value">Día 18</strong>
-            <span class="hint">Límite de pago: día 5</span>
+            <strong class="value" id="kpi-corte">Sin tarjetas</strong>
+            <span class="hint" id="kpi-corte-hint">Agrega una en la pestaña Tarjetas</span>
           </article>
           <article class="card">
             <span class="label">Deuda total activa</span>
-            <strong class="value">$ 1.820.000</strong>
+            <strong class="value" id="kpi-deudas">$ 0</strong>
             <span class="hint">Personas + instituciones</span>
           </article>
         </div>
 
         <article class="card">
           <h2>Próximos vencimientos</h2>
-          <ul class="list">
-            <li class="row">
-              <div>
-                <strong>Arriendo</strong>
-                <span class="meta">Vence el día 5</span>
-              </div>
-              <span class="amount">$ 1.500.000</span>
-            </li>
-            <li class="row">
-              <div>
-                <strong>Apple One</strong>
-                <span class="meta">Vence el día 12</span>
-              </div>
-              <span class="amount">$ 65.000</span>
-            </li>
-            <li class="row">
-              <div>
-                <strong>Addi (Cuota 2/6)</strong>
-                <span class="meta">Vence el día 15</span>
-              </div>
-              <span class="amount">$ 185.000</span>
-            </li>
-          </ul>
+          <ul class="list" id="lista-proximos"></ul>
         </article>
       </section>
 
       <!-- 2. PAGOS FIJOS -->
       <section id="pagos" class="panel">
+        <article class="card form-card">
+          <h2>Nuevo pago fijo mensual</h2>
+          <form id="form-pago" class="form-grid">
+            <input type="text" id="pago-nombre" placeholder="Ej. Arriendo, Luz, Apple One" required />
+            <input type="number" id="pago-monto" placeholder="Monto en COP" min="1" required />
+            <input type="number" id="pago-dia" placeholder="Día de vencimiento (1-31)" min="1" max="31" required />
+            <button type="submit" class="btn">Agregar pago</button>
+          </form>
+        </article>
+
         <article class="card">
-          <h2>Pagos repetitivos mensuales</h2>
-          <ul class="list">
-            <li class="row">
-              <div>
-                <strong>Arriendo</strong>
-                <span class="meta">Día 5 · Pendiente</span>
-              </div>
-              <span class="amount">$ 1.500.000</span>
-            </li>
-            <li class="row">
-              <div>
-                <strong>Agua, luz e internet</strong>
-                <span class="meta">Días 10–14 · Pendiente</span>
-              </div>
-              <span class="amount">$ 320.000</span>
-            </li>
-            <li class="row">
-              <div>
-                <strong>Apple One</strong>
-                <span class="meta">Día 12 · Pagado</span>
-              </div>
-              <span class="amount ok">$ 65.000</span>
-            </li>
-          </ul>
+          <h2>Mis pagos repetitivos</h2>
+          <ul class="list" id="lista-pagos"></ul>
         </article>
       </section>
 
       <!-- 3. TARJETAS DE CRÉDITO -->
       <section id="tarjetas" class="panel">
+        <article class="card form-card">
+          <h2>Registrar tarjeta de crédito</h2>
+          <form id="form-tarjeta" class="form-grid">
+            <input type="text" id="tarjeta-nombre" placeholder="Ej. Nu, Bancolombia, RappiCard" required />
+            <input type="number" id="tarjeta-saldo" placeholder="Saldo usado en COP" min="0" required />
+            <input type="number" id="tarjeta-corte" placeholder="Día de corte (1-31)" min="1" max="31" required />
+            <input type="number" id="tarjeta-pago" placeholder="Día límite de pago (1-31)" min="1" max="31" required />
+            <button type="submit" class="btn">Guardar tarjeta</button>
+          </form>
+        </article>
+
         <article class="card">
-          <h2>Tarjetas de crédito</h2>
-          <div class="card-item">
-            <div class="row">
-              <div>
-                <strong>Tarjeta Principal</strong>
-                <span class="meta">Corte: día 18 · Pago: día 5</span>
-              </div>
-              <span class="amount">$ 640.000</span>
-            </div>
-            <p class="hint">Cupo usado en el ciclo actual (ejemplo visual)</p>
-          </div>
+          <h2>Mis tarjetas</h2>
+          <ul class="list" id="lista-tarjetas"></ul>
         </article>
       </section>
 
       <!-- 4. DEUDAS -->
       <section id="deudas" class="panel">
+        <article class="card form-card">
+          <h2>Nueva deuda</h2>
+          <form id="form-deuda" class="form-grid">
+            <input type="text" id="deuda-acreedor" placeholder="Ej. Addi, Sistecrédito, Juan" required />
+            <select id="deuda-tipo" required>
+              <option value="Institución">Institución</option>
+              <option value="Persona">Persona</option>
+            </select>
+            <input type="number" id="deuda-monto" placeholder="Saldo pendiente en COP" min="1" required />
+            <input type="number" id="deuda-dia" placeholder="Día de pago (1-31)" min="1" max="31" required />
+            <button type="submit" class="btn">Agregar deuda</button>
+          </form>
+        </article>
+
         <article class="card">
-          <h2>Deudas (Personas e instituciones)</h2>
-          <ul class="list">
-            <li class="row">
-              <div>
-                <strong>Addi</strong>
-                <span class="meta">Institución · Próx. pago día 15</span>
-              </div>
-              <span class="amount warn">$ 1.110.000</span>
-            </li>
-            <li class="row">
-              <div>
-                <strong>Préstamo familiar</strong>
-                <span class="meta">Persona · Acuerdo mensual</span>
-              </div>
-              <span class="amount warn">$ 710.000</span>
-            </li>
-          </ul>
+          <h2>Mis deudas activas</h2>
+          <ul class="list" id="lista-deudas"></ul>
         </article>
       </section>
     </main>
   </div>
 
-  <script>
-    const tabs = document.querySelectorAll(".tab");
-    const panels = document.querySelectorAll(".panel");
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const targetId = tab.dataset.tab;
-        tabs.forEach((t) => t.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
-        tab.classList.add("active");
-        document.getElementById(targetId).classList.add("active");
-      });
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
