@@ -9,7 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <!-- PANTALLA DE LOGIN -->
+  <!-- LOGIN -->
   <div id="auth-view" class="app" style="max-width: 420px; margin-top: 60px;">
     <article class="card">
       <h1 style="margin-bottom: 6px;">Finanzas 2027</h1>
@@ -23,7 +23,7 @@
     </article>
   </div>
 
-  <!-- APP PRINCIPAL (se muestra al iniciar sesión) -->
+  <!-- APP PRINCIPAL -->
   <div id="app-view" class="app" style="display: none;">
     <header class="topbar">
       <div>
@@ -31,7 +31,7 @@
         <p class="subtitle">Conectado a la nube · COP</p>
       </div>
       <div class="actions">
-        <span class="badge">Fase 3 · Supabase</span>
+        <span class="badge">v1.1</span>
         <button id="btn-logout" class="btn-small">Salir</button>
       </div>
     </header>
@@ -41,21 +41,24 @@
       <button class="tab" data-tab="pagos">Pagos fijos</button>
       <button class="tab" data-tab="tarjetas">Tarjetas</button>
       <button class="tab" data-tab="deudas">Deudas</button>
+      <button class="tab" data-tab="historial">Historial</button>
     </nav>
 
     <main class="content">
-      <!-- 1. RESUMEN -->
+      <!-- 1. RESUMEN + ALERTAS -->
       <section id="resumen" class="panel active">
+        <div id="alertas-container" class="alerts-box"></div>
+
         <div class="kpi-grid">
           <article class="card">
-            <span class="label">Pagos fijos del mes</span>
+            <span class="label">Pagos fijos pendientes</span>
             <strong class="value" id="kpi-pagos">$ 0</strong>
             <span class="hint" id="kpi-pagos-hint">Pendientes por pagar</span>
           </article>
           <article class="card">
             <span class="label">Próximo corte tarjeta</span>
             <strong class="value" id="kpi-corte">Sin tarjetas</strong>
-            <span class="hint" id="kpi-corte-hint">Agrega una en la pestaña Tarjetas</span>
+            <span class="hint" id="kpi-corte-hint">Agrega una en Tarjetas</span>
           </article>
           <article class="card">
             <span class="label">Deuda total activa</span>
@@ -88,13 +91,13 @@
         </article>
       </section>
 
-      <!-- 3. TARJETAS DE CRÉDITO -->
+      <!-- 3. TARJETAS + COMPRAS -->
       <section id="tarjetas" class="panel">
         <article class="card form-card">
           <h2>Registrar tarjeta de crédito</h2>
           <form id="form-tarjeta" class="form-grid">
-            <input type="text" id="tarjeta-nombre" placeholder="Ej. Nu, Bancolombia, RappiCard" required />
-            <input type="number" id="tarjeta-saldo" placeholder="Saldo usado en COP" min="0" required />
+            <input type="text" id="tarjeta-nombre" placeholder="Ej. Nu, Bancolombia" required />
+            <input type="number" id="tarjeta-saldo" placeholder="Saldo usado inicial (COP)" min="0" required />
             <input type="number" id="tarjeta-corte" placeholder="Día de corte (1-31)" min="1" max="31" required />
             <input type="number" id="tarjeta-pago" placeholder="Día límite de pago (1-31)" min="1" max="31" required />
             <button type="submit" class="btn">Guardar tarjeta</button>
@@ -104,6 +107,22 @@
         <article class="card">
           <h2>Mis tarjetas</h2>
           <ul class="list" id="lista-tarjetas"></ul>
+        </article>
+
+        <article class="card form-card subcard">
+          <h2>Registrar compra con tarjeta</h2>
+          <form id="form-compra" class="form-grid">
+            <select id="compra-tarjeta" required></select>
+            <input type="text" id="compra-desc" placeholder="Ej. Mercado, Gasolina" required />
+            <input type="number" id="compra-monto" placeholder="Monto en COP" min="1" required />
+            <input type="number" id="compra-cuotas" placeholder="Cuotas" min="1" value="1" required />
+            <button type="submit" class="btn">Agregar compra</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Historial de compras con tarjeta</h2>
+          <ul class="list" id="lista-compras"></ul>
         </article>
       </section>
 
@@ -126,6 +145,14 @@
         <article class="card">
           <h2>Mis deudas activas</h2>
           <ul class="list" id="lista-deudas"></ul>
+        </article>
+      </section>
+
+      <!-- 5. HISTORIAL DE PAGOS -->
+      <section id="historial" class="panel">
+        <article class="card">
+          <h2>Historial de pagos realizados</h2>
+          <ul class="list" id="lista-historial"></ul>
         </article>
       </section>
     </main>
