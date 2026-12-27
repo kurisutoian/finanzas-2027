@@ -20,6 +20,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .app {
@@ -73,6 +74,11 @@ h2 {
   overflow-x: auto;
   padding-bottom: 6px;
   margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab {
@@ -183,6 +189,7 @@ select {
   padding: 10px 12px;
   font-size: 0.92rem;
   font-family: inherit;
+  min-width: 0;
 }
 
 input:focus,
@@ -202,14 +209,21 @@ select:focus {
   cursor: pointer;
 }
 
+.btn:disabled,
+.btn-small:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .btn-small {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 5px 10px;
+  padding: 6px 10px;
   font-size: 0.8rem;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .btn-small.ok {
@@ -235,6 +249,7 @@ select:focus {
   font-size: 0.9rem;
   padding: 8px 0;
 }
+
 .alerts-box {
   display: flex;
   flex-direction: column;
@@ -260,6 +275,7 @@ select:focus {
 .subcard {
   margin-top: 14px;
 }
+
 .check-row {
   display: flex;
   align-items: center;
@@ -285,6 +301,7 @@ select:focus {
 
 .progress-bar {
   height: 100%;
+  max-width: 100%;
   background: var(--ok);
   transition: width 0.25s ease;
 }
@@ -297,11 +314,24 @@ select:focus {
 .row-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .badge-saldada {
   color: var(--ok);
   font-weight: 600;
 }
+
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+}
+

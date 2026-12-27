@@ -32,16 +32,16 @@
       </div>
       <div class="actions">
         <span class="badge">v1.1</span>
-        <button id="btn-logout" class="btn-small">Salir</button>
+        <button id="btn-logout" type="button" class="btn-small">Salir</button>
       </div>
     </header>
 
     <nav class="tabs" aria-label="Secciones principales">
-      <button class="tab active" data-tab="resumen">Resumen</button>
-      <button class="tab" data-tab="pagos">Pagos fijos</button>
-      <button class="tab" data-tab="tarjetas">Tarjetas</button>
-      <button class="tab" data-tab="deudas">Deudas</button>
-      <button class="tab" data-tab="historial">Historial</button>
+      <button type="button" class="tab active" data-tab="resumen">Resumen</button>
+      <button type="button" class="tab" data-tab="pagos">Pagos fijos</button>
+      <button type="button" class="tab" data-tab="tarjetas">Tarjetas</button>
+      <button type="button" class="tab" data-tab="deudas">Deudas</button>
+      <button type="button" class="tab" data-tab="historial">Historial</button>
     </nav>
 
     <main class="content">
@@ -126,7 +126,7 @@
         </article>
       </section>
 
-            <!-- 4. DEUDAS -->
+      <!-- 4. DEUDAS -->
       <section id="deudas" class="panel">
         <article class="card form-card">
           <h2>Nueva deuda</h2>
@@ -141,35 +141,4 @@
 
             <label class="check-row">
               <input type="checkbox" id="deuda-es-cuotas" />
-              ¿Se paga a cuotas?
-            </label>
-
-            <div id="campos-cuotas" class="form-grid" style="display: none; grid-column: 1 / -1;">
-              <input type="number" id="deuda-valor-cuota" placeholder="Valor de la cuota (COP)" min="0" />
-              <input type="number" id="deuda-cuotas-totales" placeholder="Número de cuotas (opcional)" min="1" />
-            </div>
-
-            <button type="submit" class="btn">Agregar deuda</button>
-          </form>
-        </article>
-
-        <article class="card">
-          <h2>Mis deudas (saldo hacia $ 0)</h2>
-          <ul class="list" id="lista-deudas"></ul>
-        </article>
-      </section>
-
-
-      <!-- 5. HISTORIAL DE PAGOS -->
-      <section id="historial" class="panel">
-        <article class="card">
-          <h2>Historial de pagos realizados</h2>
-          <ul class="list" id="lista-historial"></ul>
-        </article>
-      </section>
-    </main>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+              
