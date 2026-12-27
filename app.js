@@ -33,11 +33,10 @@ function diasParaDia(diaObjetivo) {
   if (fecha < inicioHoy) {
     fecha = new Date(anio, mes + 1, diaObjetivo);
   }
-  const diff = fecha - inicioHoy;
-  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+  return Math.ceil((fecha - inicioHoy) / (1000 * 60 * 60 * 24));
 }
 
-let estado = { pagos: [], tarjetas: [], deudas: [], compras: [], historial: [] };
+const estado = { pagos: [], tarjetas: [], deudas: [], compras: [], historial: [] };
 
 const authView = document.getElementById("auth-view");
 const appView = document.getElementById("app-view");
@@ -51,12 +50,11 @@ tabs.forEach((tab) => {
     tabs.forEach((t) => t.classList.remove("active"));
     panels.forEach((p) => p.classList.remove("active"));
     tab.classList.add("active");
-    const panel = document.getElementById(tab.dataset.tab);
-    if (panel) panel.classList.add("active");
+    document.getElementById(tab.dataset.tab)?.classList.add("active");
   });
 });
 
-// Toggle campos de cuotas en deudas (protegido para no bloquear login)
+// Toggle campos de cuotas en deudas
 const checkCuotas = document.getElementById("deuda-es-cuotas");
 const camposCuotas = document.getElementById("campos-cuotas");
 if (checkCuotas && camposCuotas) {
@@ -185,7 +183,6 @@ function render() {
             const totalCompras = estado.compras
               .filter((c) => c.tarjeta_id === t.id)
               .reduce((s, c) => s + Number(c.monto_cop), 0);
-            const saldoTotal = base + totalCompras;
             return `
       <li class="row">
         <div>
@@ -197,7 +194,7 @@ function render() {
           )}</span>
         </div>
         <div class="actions">
-          <span class="amount">${formatoCOP(saldoTotal)}</span>
+          <span class="amount">${formatoCOP(base + totalCompras)}</span>
           <button type="button" class="btn-small" onclick="editarSaldoTarjeta(${t.id})">Editar saldo</button>
           <button type="button" class="btn-small danger" onclick="eliminarItem('tarjetas', ${t.id})">Eliminar</button>
         </div>
@@ -210,9 +207,7 @@ function render() {
   const compraTarjeta = document.getElementById("compra-tarjeta");
   if (compraTarjeta) {
     compraTarjeta.innerHTML = estado.tarjetas.length
-      ? estado.tarjetas
-          .map((t) => `<option value="${t.id}">${escaparHTML(t.nombre)}</option>`)
-          .join("")
+      ? estado.tarjetas.map((t) => `<option value="${t.id}">${escaparHTML(t.nombre)}</option>`).join("")
       : `<option value="">Crea una tarjeta primero</option>`;
   }
 
@@ -252,9 +247,10 @@ function render() {
             const pagado = Math.max(0, total - saldo);
             const pct = Math.min(100, Math.round((pagado / total) * 100));
             const saldada = saldo === 0;
+            const cuotasPagadas = Number(d.cuotas_pagadas || 0);
             const detalleCuotas = d.es_cuotas
               ? `A cuotas · Cuota ${formatoCOP(d.valor_cuota_cop)} día ${d.dia_pago}${
-                  d.cuotas_totales ? ` (${d.cuotas_pagadas || 0}/${d.cuotas_totales})` : ""
+                  d.cuotas_totales ? ` (${cuotasPagadas}/${d.cuotas_totales})` : ""
                 }`
               : `Pago único / libre · Día ${d.dia_pago}`;
 
