@@ -126,27 +126,39 @@
         </article>
       </section>
 
-      <!-- 4. DEUDAS -->
+            <!-- 4. DEUDAS -->
       <section id="deudas" class="panel">
         <article class="card form-card">
           <h2>Nueva deuda</h2>
           <form id="form-deuda" class="form-grid">
-            <input type="text" id="deuda-acreedor" placeholder="Ej. Addi, Sistecrédito, Juan" required />
+            <input type="text" id="deuda-acreedor" placeholder="¿A quién le debes? (Ej. Addi, Juan)" required />
             <select id="deuda-tipo" required>
               <option value="Institución">Institución</option>
               <option value="Persona">Persona</option>
             </select>
-            <input type="number" id="deuda-monto" placeholder="Saldo pendiente en COP" min="1" required />
+            <input type="number" id="deuda-total" placeholder="Total de la deuda (COP)" min="1" required />
             <input type="number" id="deuda-dia" placeholder="Día de pago (1-31)" min="1" max="31" required />
+
+            <label class="check-row">
+              <input type="checkbox" id="deuda-es-cuotas" />
+              ¿Se paga a cuotas?
+            </label>
+
+            <div id="campos-cuotas" class="form-grid" style="display: none; grid-column: 1 / -1;">
+              <input type="number" id="deuda-valor-cuota" placeholder="Valor de la cuota (COP)" min="0" />
+              <input type="number" id="deuda-cuotas-totales" placeholder="Número de cuotas (opcional)" min="1" />
+            </div>
+
             <button type="submit" class="btn">Agregar deuda</button>
           </form>
         </article>
 
         <article class="card">
-          <h2>Mis deudas activas</h2>
+          <h2>Mis deudas (saldo hacia $ 0)</h2>
           <ul class="list" id="lista-deudas"></ul>
         </article>
       </section>
+
 
       <!-- 5. HISTORIAL DE PAGOS -->
       <section id="historial" class="panel">

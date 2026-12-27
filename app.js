@@ -173,23 +173,53 @@ function render() {
     : `<li class="empty">Aún no has registrado compras con tarjeta.</li>`;
 
   // Deudas
-  document.getElementById("lista-deudas").innerHTML = estado.deudas.length
+    document.getElementById("lista-deudas").innerHTML = estado.deudas.length
     ? estado.deudas
-        .map(
-          (d) => `
-      <li class="row">
-        <div>
-          <strong>${d.acreedor}</strong>
-          <span class="meta">${d.tipo} · Día de pago ${d.dia_pago} (en ${diasParaDia(d.dia_pago)} días)</span>
+        .map((d) => {
+          const total = Math.max(1, Number(d.monto_total_cop || d.saldo_cop || 1));
+          const saldo = Math.max(0, Number(d.saldo_cop));
+          const pagado = Math.max(0, total - saldo);
+          const pct = Math.min(100, Math.round((pagado / total) * 100));
+          const saldada = saldo === 0;
+          const detalleCuotas = d.es_cuotas
+            ? `A cuotas · Cuota ${formatoCOP(d.valor_cuota_cop)} día ${d.dia_pago}${
+                d.cuotas_totales ? ` (${d.cuotas_pagadas || 0}/${d.cuotas_totales})` : ""
+              }`
+            : `Pago único / libre · Día ${d.dia_pago}`;
+
+          return `
+      <li class="row row-stack">
+        <div class="row-top">
+          <div>
+            <strong>${d.acreedor}</strong>
+            <span class="meta">${d.tipo} · ${detalleCuotas} · Total: ${formatoCOP(total)}</span>
+          </div>
+          <div class="actions">
+            <span class="amount ${saldada ? "ok" : "warn"}">${
+              saldada ? "Saldada ($ 0)" : `Restan ${formatoCOP(saldo)}`
+            }</span>
+            ${
+              !saldada && d.es_cuotas && d.valor_cuota_cop > 0
+                ? `<button class="btn-small ok" onclick="abonarDeuda(${d.id}, ${d.valor_cuota_cop})">Pagar cuota</button>`
+                : ""
+            }
+            ${
+              !saldada
+                ? `<button class="btn-small" onclick="abonarDeuda(${d.id}, null)">Abonar</button>`
+                : ""
+            }
+            <button class="btn-small danger" onclick="eliminarItem('deudas', ${d.id})">Eliminar</button>
+          </div>
         </div>
-        <div class="actions">
-          <span class="amount warn">${formatoCOP(d.saldo_cop)}</span>
-          <button class="btn-small danger" onclick="eliminarItem('deudas', ${d.id})">Eliminar</button>
+        <div class="progress-wrap" aria-label="Progreso de pago">
+          <div class="progress-bar" style="width: ${pct}%;"></div>
         </div>
-      </li>`
-        )
+      </li>`;
+        })
         .join("")
     : `<li class="empty">¡No tienes deudas registradas!</li>`;
+
+
 
   // Historial de pagos realizados
   document.getElementById("lista-historial").innerHTML = estado.historial.length
@@ -357,3 +387,51 @@ async function verificarSesion() {
 }
 
 verificarSesion();
+const checkCuotas = document.getElementById("deuda-es-cuotas");
+const camposCuotas = document.getElementById("campos-cuotas");
+checkCuotas.addEventListener("change", () => {
+  camposCuotas.style.display = checkCuotas.checked ? "grid" : "none";
+});
+window.abonarDeuda = async (id, montoFijo = null) => {
+  const deuda = estado.deudas.find((d) => d.id === id);
+  if (!deuda || Number(deuda.saldo_cop) <= 0) return;
+
+  let abono = montoFijo;
+  if (abono === null) {
+    const entrada = prompt(
+      `Abono a ${deuda.acreedor} (Saldo actual: ${formatoCOP(deuda.saldo_cop)}):`,
+      deuda.valor_cuota_cop > 0 ? String(deuda.valor_cuota_cop) : ""
+    );
+    if (entrada === null) return;
+    abono = Number(entrada);
+  }
+
+  if (!Number.isFinite(abono) || abono <= 0) {
+    alert("Ingresa un monto válido mayor a 0.");
+    return;
+  }
+
+  const abonoReal = Math.min(abono, Number(deuda.saldo_cop));
+  const nuevoSaldo = Math.max(0, Number(deuda.saldo_cop) - abonoReal);
+  const nuevasCuotas = deuda.es_cuotas ? Number(deuda.cuotas_pagadas || 0) + 1 : deuda.cuotas_pagadas;
+
+  const { error } = await sb
+    .from("deudas")
+    .update({ saldo_cop: nuevoSaldo, cuotas_pagadas: nuevasCuotas })
+    .eq("id", id);
+
+  if (error) {
+    alert(`Error al abonar: ${error.message}`);
+    return;
+  }
+
+  await sb.from("historial_pagos").insert({
+    concepto: deuda.es_cuotas
+      ? `Cuota ${deuda.acreedor} (${nuevasCuotas}${deuda.cuotas_totales ? `/${deuda.cuotas_totales}` : ""})`
+      : `Abono a ${deuda.acreedor}`,
+    categoria: "Deuda",
+    monto_cop: abonoReal,
+  });
+
+  cargarDatos();
+};
