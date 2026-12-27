@@ -7,10 +7,13 @@
   --accent: #38bdf8;
   --ok: #34d399;
   --warn: #fbbf24;
+  --danger: #f87171;
   --border: #334155;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -27,6 +30,33 @@ body {
   max-width: 860px;
   margin: 0 auto;
   padding: 20px 16px 48px;
+}
+
+.auth-wrap {
+  max-width: 420px;
+  margin-top: 60px;
+}
+
+.auth-title {
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  margin-bottom: 18px;
+}
+
+.auth-form {
+  grid-template-columns: 1fr;
+}
+
+.auth-error {
+  color: var(--danger);
+  margin-top: 10px;
+  min-height: 1.2em;
+}
+
+.span-all {
+  grid-column: 1 / -1;
 }
 
 .topbar {
@@ -232,8 +262,8 @@ select:focus {
 }
 
 .btn-small.danger {
-  border-color: #f87171;
-  color: #f87171;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .actions {
@@ -319,11 +349,6 @@ select:focus {
   flex-wrap: wrap;
 }
 
-.badge-saldada {
-  color: var(--ok);
-  font-weight: 600;
-}
-
 @media (max-width: 600px) {
   .row {
     flex-direction: column;
@@ -334,4 +359,3 @@ select:focus {
     justify-content: flex-start;
   }
 }
-

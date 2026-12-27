@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Finanzas 2027 (COP)</title>
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <!-- LOGIN -->
-  <div id="auth-view" class="app" style="max-width: 420px; margin-top: 60px;">
+  <div id="auth-view" class="app auth-wrap">
     <article class="card">
-      <h1 style="margin-bottom: 6px;">Finanzas 2027</h1>
-      <p class="subtitle" style="margin-bottom: 18px;">Inicia sesión para ver tus datos en la nube</p>
-      <form id="form-login" class="form-grid" style="grid-template-columns: 1fr;">
-        <input type="email" id="login-email" placeholder="Tu correo" required />
-        <input type="password" id="login-password" placeholder="Tu contraseña" required />
+      <h1 class="auth-title">Finanzas 2027</h1>
+      <p class="subtitle auth-subtitle">Inicia sesión para ver tus datos en la nube</p>
+      <form id="form-login" class="form-grid auth-form">
+        <input type="email" id="login-email" placeholder="Tu correo" autocomplete="email" required />
+        <input type="password" id="login-password" placeholder="Tu contraseña" autocomplete="current-password" required />
         <button type="submit" class="btn">Entrar</button>
       </form>
-      <p id="auth-error" class="hint" style="color: #f87171; margin-top: 10px;"></p>
+      <p id="auth-error" class="hint auth-error" role="alert"></p>
     </article>
   </div>
 
-  <!-- APP PRINCIPAL -->
-  <div id="app-view" class="app" style="display: none;">
+  <div id="app-view" class="app" hidden>
     <header class="topbar">
       <div>
         <h1>Finanzas 2027</h1>
         <p class="subtitle">Conectado a la nube · COP</p>
       </div>
       <div class="actions">
-        <span class="badge">v1.1</span>
+        <span class="badge">v1.2</span>
         <button id="btn-logout" type="button" class="btn-small">Salir</button>
       </div>
     </header>
@@ -45,7 +46,6 @@
     </nav>
 
     <main class="content">
-      <!-- 1. RESUMEN + ALERTAS -->
       <section id="resumen" class="panel active">
         <div id="alertas-container" class="alerts-box"></div>
 
@@ -73,13 +73,12 @@
         </article>
       </section>
 
-      <!-- 2. PAGOS FIJOS -->
       <section id="pagos" class="panel">
         <article class="card form-card">
           <h2>Nuevo pago fijo mensual</h2>
           <form id="form-pago" class="form-grid">
             <input type="text" id="pago-nombre" placeholder="Ej. Arriendo, Luz, Apple One" required />
-            <input type="number" id="pago-monto" placeholder="Monto en COP" min="1" required />
+            <input type="number" id="pago-monto" placeholder="Monto en COP" min="1" step="1" required />
             <input type="number" id="pago-dia" placeholder="Día de vencimiento (1-31)" min="1" max="31" required />
             <button type="submit" class="btn">Agregar pago</button>
           </form>
@@ -91,13 +90,12 @@
         </article>
       </section>
 
-      <!-- 3. TARJETAS + COMPRAS -->
       <section id="tarjetas" class="panel">
         <article class="card form-card">
           <h2>Registrar tarjeta de crédito</h2>
           <form id="form-tarjeta" class="form-grid">
             <input type="text" id="tarjeta-nombre" placeholder="Ej. Nu, Bancolombia" required />
-            <input type="number" id="tarjeta-saldo" placeholder="Saldo usado inicial (COP)" min="0" required />
+            <input type="number" id="tarjeta-saldo" placeholder="Saldo usado inicial (COP)" min="0" step="1" required />
             <input type="number" id="tarjeta-corte" placeholder="Día de corte (1-31)" min="1" max="31" required />
             <input type="number" id="tarjeta-pago" placeholder="Día límite de pago (1-31)" min="1" max="31" required />
             <button type="submit" class="btn">Guardar tarjeta</button>
@@ -114,8 +112,8 @@
           <form id="form-compra" class="form-grid">
             <select id="compra-tarjeta" required></select>
             <input type="text" id="compra-desc" placeholder="Ej. Mercado, Gasolina" required />
-            <input type="number" id="compra-monto" placeholder="Monto en COP" min="1" required />
-            <input type="number" id="compra-cuotas" placeholder="Cuotas" min="1" value="1" required />
+            <input type="number" id="compra-monto" placeholder="Monto en COP" min="1" step="1" required />
+            <input type="number" id="compra-cuotas" placeholder="Cuotas" min="1" max="120" value="1" required />
             <button type="submit" class="btn">Agregar compra</button>
           </form>
         </article>
@@ -126,7 +124,6 @@
         </article>
       </section>
 
-      <!-- 4. DEUDAS -->
       <section id="deudas" class="panel">
         <article class="card form-card">
           <h2>Nueva deuda</h2>
@@ -136,9 +133,36 @@
               <option value="Institución">Institución</option>
               <option value="Persona">Persona</option>
             </select>
-            <input type="number" id="deuda-total" placeholder="Total de la deuda (COP)" min="1" required />
+            <input type="number" id="deuda-total" placeholder="Total de la deuda (COP)" min="1" step="1" required />
             <input type="number" id="deuda-dia" placeholder="Día de pago (1-31)" min="1" max="31" required />
 
             <label class="check-row">
               <input type="checkbox" id="deuda-es-cuotas" />
-              
+              ¿Se paga a cuotas?
+            </label>
+
+            <div id="campos-cuotas" class="form-grid span-all" hidden>
+              <input type="number" id="deuda-valor-cuota" placeholder="Valor de la cuota (COP)" min="0" step="1" />
+              <input type="number" id="deuda-cuotas-totales" placeholder="Número de cuotas (opcional)" min="1" max="240" />
+            </div>
+
+            <button type="submit" class="btn">Agregar deuda</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Mis deudas (saldo hacia $ 0)</h2>
+          <ul class="list" id="lista-deudas"></ul>
+        </article>
+      </section>
+
+      <section id="historial" class="panel">
+        <article class="card">
+          <h2>Historial de pagos realizados</h2>
+          <ul class="list" id="lista-historial"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
